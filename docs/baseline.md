@@ -48,7 +48,7 @@ a usage error (exit `2`).
 GitHub Action:
 
 ```yaml
-      - uses: stackpulse-lab/leakpulse@v0.5.0
+      - uses: stackpulse-lab/leakpulse@v0.5.1
         with:
           history: "200"
           baseline: leakpulse-baseline.json

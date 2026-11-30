@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-01
+
+### Changed
+
+- GitHub Actions Marketplace preparation: the Action `description` is trimmed to
+  97 characters (Marketplace limit is 125), `branding` stays `shield` / `purple`,
+  and `docs/marketplace.md` records the listing copy, category and the one
+  manual step (maintainer must tick "Publish this Action to the GitHub
+  Marketplace" on the release page).
+- README top now carries a short "在线服务 / Paid support" entry pointing at the
+  fixed-scope CI-secrets + cron-health delivery package. The scanner itself
+  remains MIT and dependency-free; no behaviour changed.
+
+### Fixed
+
+- Nothing functional: the only code change is the version bump, so `v0.5.1`
+  exists solely to ship Marketplace metadata.
+
 ## [0.5.0] - 2026-11-27
 
 ### Added

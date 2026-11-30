@@ -3,7 +3,7 @@
 LeakPulse ships three integration paths. All of them run the same local scanner —
 no account, no upload, no telemetry.
 
-Users can also install the CLI directly from PyPI (`pip install leakpulse`, v0.5.0+);
+Users can also install the CLI directly from PyPI (`pip install leakpulse`, v0.5.1+);
 the Action and pre-commit hook below pin an exact tag instead.
 
 ## 1. GitHub Action (zero config)
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: stackpulse-lab/leakpulse@v0.5.0
+      - uses: stackpulse-lab/leakpulse@v0.5.1
         with:
           path: "."
           history: "0"     # set to 100+ to scan recent commits
@@ -52,7 +52,7 @@ Output `exit-code` mirrors the scanner: `0` clean, `1` findings at/above thresho
 ```yaml
 repos:
   - repo: https://github.com/stackpulse-lab/leakpulse
-    rev: v0.5.0
+    rev: v0.5.1
     hooks:
       - id: leakpulse            # staged changes only, fastest
       # - id: leakpulse-worktree # whole worktree, no history

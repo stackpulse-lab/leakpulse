@@ -1,5 +1,5 @@
 name: "LeakPulse Secret Scan"
-description: "Zero-dependency secret scan for worktrees and git history. Fails the job when leaking credentials are found."
+description: "Zero-dependency secret scanner for git history and working trees. Fails CI when credentials leak."
 author: "StackPulse Lab"
 branding:
   icon: "shield"
