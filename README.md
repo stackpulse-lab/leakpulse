@@ -1,5 +1,8 @@
 # LeakPulse
 
+
+> **StackPulse Lab Ops Suite / 运维工具矩阵**：Also try [PulseWatch](https://hook.kogasa.xyz) — free online Cron/systemd DST checker & Dead Man's Switch heartbeat monitor.
+
 **A zero-dependency secret scanner for worktrees, staged changes and git history.**
 Catch `ghp_…`, `sk-…`, private keys and high-entropy tokens before they leave your laptop.
 
