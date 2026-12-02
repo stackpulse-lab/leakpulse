@@ -57,6 +57,9 @@ leakpulse install-hook                 # 安装 pre-commit 钩子
 
 **基线模式（v0.5.0）**：`--write-baseline leakpulse-baseline.json` 记录当前命中的指纹快照，`--baseline leakpulse-baseline.json` 只对**新增**密钥报错。基线文件只保存 `规则+路径+匹配值` 的 SHA-256 指纹，不含密钥也不含脱敏片段，可安全提交；适合「老仓库先接入 CI，再逐步清理历史问题」。详见 [`docs/baseline.md`](docs/baseline.md)。
 
+> **Security note on baseline mode / 基线模式安全提示**：Treat `.leakpulse-baseline.json` as a **rotation backlog ordered by blast radius** (what each key can reach), not a permanent ignore list — regenerate it after rotating secrets so `count` shrinks toward zero.
+
+
 **实战文章（含可复现的退出码）**：[《存量仓库接入密钥扫描：基线模式 10 分钟落地》](https://github.com/stackpulse-lab/stackpulse-lab/blob/main/articles/legacy-repo-baseline.zh.md) 讲清「先评审存量、再只拦新增」的接入顺序与防基线腐烂约定；命中之后的轮换、取证与影响面评估见 [《密钥泄露后的 10 分钟》](https://github.com/stackpulse-lab/stackpulse-lab/blob/main/articles/secret-leak-10min.zh.md)。英文版见 [`articles/`](https://github.com/stackpulse-lab/stackpulse-lab/tree/main/articles)。
 
 适用场景：个人项目推送前自检、CI 门禁、给团队补一层低成本的「防手滑」保险。它不是 SAST 的替代品，也不能判断密钥是否仍然有效——**发现即轮换**。
